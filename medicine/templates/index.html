@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Medicine Reminder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <div class="container">
+      <div class="header-row">
+        <h1>Medicine Reminder</h1>
+        <a class="logout-link" href="{{ url_for('logout') }}">Logout</a>
+      </div>
+
+      <form id="addForm">
+        <input id="title" placeholder="Medicine name" required>
+        <input id="time" type="time" required>
+        <label>Days:</label>
+        <select id="days" multiple>
+          <option value="mon">Mon</option>
+          <option value="tue">Tue</option>
+          <option value="wed">Wed</option>
+          <option value="thu">Thu</option>
+          <option value="fri">Fri</option>
+          <option value="sat">Sat</option>
+          <option value="sun">Sun</option>
+        </select>
+        <button type="submit">Add</button>
+      </form>
+
+      <ul id="list"></ul>
+    </div>
+
+    <!-- Alarm modal -->
+    <div id="alarmModal" class="modal hidden">
+      <div class="modal-content">
+        <h2 id="alarmTitle">Reminder</h2>
+        <div class="modal-actions">
+          <button id="dismissBtn">Dismiss</button>
+          <button id="snoozeBtn">Snooze 5 min</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+  </body>
+</html>
